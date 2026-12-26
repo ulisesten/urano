@@ -2,7 +2,7 @@
 
 char* get_project_path() {
     FILE *fptr = NULL;
-    char* project_path;
+    char* project_path = NULL;
 
     fptr = fopen(g_strconcat(g_get_user_data_dir (), "/urano/project_info.txt", NULL), "r");
 

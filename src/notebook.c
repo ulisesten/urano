@@ -1,13 +1,36 @@
 #include "notebook.h"
 
-GtkWidget* create_notebook() {
-
+GtkWidget* create_notebook(GtkButton* open_folder) {
     GtkWidget* notebook = gtk_notebook_new();
+    GtkWidget* page = gtk_scrolled_window_new(NULL, NULL);
+    GtkWidget* welcome = gtk_box_new(GTK_ORIENTATION_VERTICAL, 16);
+    GtkWidget* icon = gtk_image_new_from_icon_name("accessories-text-editor-symbolic", GTK_ICON_SIZE_DIALOG);
+    GtkWidget* heading = gtk_label_new(NULL);
+    GtkWidget* hint = gtk_label_new("Select a file in the sidebar to start editing.\n"
+                                    "Press Ctrl+S to save your changes.");
+    GtkWidget* open = gtk_button_new_with_mnemonic("_Open Folder");
 
-    set_notebook(notebook, "welcome.urano", "../assets/pages/");
+    gtk_widget_set_hexpand(page, TRUE);
+    gtk_widget_set_vexpand(page, TRUE);
+    gtk_widget_set_halign(welcome, GTK_ALIGN_CENTER);
+    gtk_widget_set_valign(welcome, GTK_ALIGN_CENTER);
+    gtk_container_set_border_width(GTK_CONTAINER(welcome), 24);
+    gtk_label_set_markup(GTK_LABEL(heading), "<span size='xx-large' weight='bold'>Welcome to Urano</span>");
+    gtk_label_set_justify(GTK_LABEL(hint), GTK_JUSTIFY_CENTER);
+    gtk_widget_set_halign(open, GTK_ALIGN_CENTER);
+    gtk_style_context_add_class(gtk_widget_get_style_context(open), GTK_STYLE_CLASS_SUGGESTED_ACTION);
+    g_signal_connect_object(open, "clicked", G_CALLBACK(gtk_button_clicked),
+                            open_folder, G_CONNECT_SWAPPED);
+
+    gtk_container_add(GTK_CONTAINER(welcome), icon);
+    gtk_container_add(GTK_CONTAINER(welcome), heading);
+    gtk_container_add(GTK_CONTAINER(welcome), hint);
+    gtk_container_add(GTK_CONTAINER(welcome), open);
+    gtk_container_add(GTK_CONTAINER(page), welcome);
+    gtk_widget_show_all(page);
+    create_tab("Welcome", GTK_NOTEBOOK(notebook), page);
 
     return notebook;
-
 }
 
 

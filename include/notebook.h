@@ -7,7 +7,7 @@
 #include <gtksourceview/gtksource.h>
 #include <stdbool.h>
 
-GtkWidget* create_notebook();
+GtkWidget* create_notebook(GtkButton* open_folder);
 void       set_notebook(             GtkWidget*         notebook,     const char*    filename,    const char*  path);
 //void       on_save_button_clicked(   GtkTextBuffer*     buffer,       gpointer       user_data);
 GtkWidget* create_tab(               const gchar*       title,        GtkNotebook*   notebook,    GtkWidget*   scrolled);

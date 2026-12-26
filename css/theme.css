@@ -40,6 +40,10 @@ notebook {
     border-width: 1px;
 }
 
+tab label {
+    color: #eeeeee;
+}
+
 tabs {
     border-style: solid;
     border-color: #242424;
