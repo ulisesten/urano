@@ -110,7 +110,7 @@ int main( int argc, char** argv ){
 
 
         selection          = gtk_tree_view_get_selection ( (GtkTreeView*)tree_view   );
-        notebook.notebook  = create_notebook();
+        notebook.notebook  = create_notebook(GTK_BUTTON(button.open_folder));
 
         char* project_path = get_project_path();
 
@@ -161,7 +161,6 @@ void configure_project(GtkWidget* tree_view, char* project_path){
 
 void on_open_folder_button_clicked(GtkWidget* widget, gpointer data) {
     GtkWidget* folder_chooser;
-    bool res;
 
     folder_chooser = gtk_file_chooser_dialog_new ("Select folder",
                              NULL,
@@ -170,18 +169,15 @@ void on_open_folder_button_clicked(GtkWidget* widget, gpointer data) {
                              "_Open", GTK_RESPONSE_ACCEPT,
                              NULL);
 
-    res = gtk_dialog_run((GtkDialog*)folder_chooser);
-    if (res)
+    if (gtk_dialog_run(GTK_DIALOG(folder_chooser)) == GTK_RESPONSE_ACCEPT)
     {
 
         char* working_dir = gtk_file_chooser_get_filename((GtkFileChooser*)folder_chooser);
-        create_file_explorer((GtkTreeView*)data, working_dir);
-        set_project_path(working_dir);
-
-        g_free (working_dir);
-
-    } else {
-        printf("open folder: something went wrong\n");
+        if (working_dir) {
+            create_file_explorer(GTK_TREE_VIEW(data), working_dir);
+            set_project_path(working_dir);
+            g_free(working_dir);
+        }
     }
 
     gtk_widget_destroy (folder_chooser);
